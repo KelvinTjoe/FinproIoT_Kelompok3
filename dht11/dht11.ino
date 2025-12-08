@@ -1,7 +1,4 @@
 #include "DHT.h"
-
-// --- KONFIGURASI HARDWARE ---
-// Gunakan Pin D4 (GPIO 4) untuk Data DHT11 pada ESP32 Dev Module
 #define DHTPIN 4
 #define DHTTYPE DHT11
 
@@ -14,13 +11,13 @@ void setup() {
 }
 
 void loop() {
-  delay(2000); // Tunggu 2 detik
+  delay(2000);
 
   float h = dht.readHumidity();
   float t = dht.readTemperature();
 
   if (isnan(h) || isnan(t)) {
-    Serial.println("Gagal baca sensor! Cek kabel.");
+    Serial.println("Failed to read sensor");
     return;
   }
 
