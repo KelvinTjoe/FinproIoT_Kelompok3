@@ -1,6 +1,18 @@
 const db = require("../database/pg.database");
 const baseResponse = require("../utils/baseResponse.util");
 
+exports.getAllInCart = async () => {
+    try{
+        const res = await db.query("SELECT items.id AS id, items.name AS name, items.price AS price, cart.qty AS qty FROM cart JOIN items ON cart.id = items.id");
+        if(!res){
+            return null;
+        }
+        return res.rows;
+    } catch(error){
+        return baseResponse(false, 500, "Error getting item by ID from database ::repository", null);
+    }
+}
+
 exports.addItemToCart = async (id) => {
     try{
         const data = await db.query("INSERT INTO cart VALUES ($1) ON CONFLICT(id) DO UPDATE SET qty = cart.qty + 1 RETURNING *", [id]);

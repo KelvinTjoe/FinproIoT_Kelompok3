@@ -1,17 +1,17 @@
 const express = require('express');
 require('dotenv').config();
-// const cors = require('cors');
+const cors = require('cors');
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-// const corsOptions = {
-//     origin: ["localhost", "vercel.com"],
-//     methods: ["GET", "POST", "PUT", "DELETE"],
-// };
+const corsOptions = {
+    origin: ["localhost", "vercel.com"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+};
 
 app.use(express.json());
-// app.use(cors(corsOptions));
+app.use(cors(corsOptions));
 
 app.use('/items', require('./src/routes/item.route'));
 app.use('/cart', require('./src/routes/cart.route'));

@@ -11,6 +11,7 @@
         "id": "8b595a9635509d2e",
         "type": "mqtt in",
         "z": "f08923360ef8ae57",
+        "d": true,
         "name": "",
         "topic": "warehouse/scanner/status",
         "qos": "2",
@@ -21,7 +22,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 390,
-        "y": 340,
+        "y": 440,
         "wires": [
             [
                 "ff4417ef8b5172e2"
@@ -32,6 +33,7 @@
         "id": "05e48cc0966e11ec",
         "type": "mqtt in",
         "z": "f08923360ef8ae57",
+        "d": true,
         "name": "",
         "topic": "warehouse/sensor/temperature",
         "qos": "2",
@@ -42,7 +44,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 410,
-        "y": 460,
+        "y": 560,
         "wires": [
             [
                 "62c20e6fc9441659",
@@ -54,6 +56,7 @@
         "id": "a45fc880d7375246",
         "type": "mqtt in",
         "z": "f08923360ef8ae57",
+        "d": true,
         "name": "",
         "topic": "warehouse/sensor/humidity",
         "qos": "2",
@@ -64,241 +67,13 @@
         "rh": 0,
         "inputs": 0,
         "x": 390,
-        "y": 520,
+        "y": 620,
         "wires": [
             [
                 "1a37a047e2895afd",
                 "0c3bc1f0ffe3d023"
             ]
         ]
-    },
-    {
-        "id": "ff4417ef8b5172e2",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "544d95cacbed3f11",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "name": "Connection",
-        "label": "",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "20",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 670,
-        "y": 340,
-        "wires": []
-    },
-    {
-        "id": "f4e598019223caa1",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "544d95cacbed3f11",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "name": "CurrentQRData",
-        "label": "Current QR Data",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 100,
-        "y": 280,
-        "wires": []
-    },
-    {
-        "id": "0f87a65855e76557",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "544d95cacbed3f11",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "ConnectionStatus",
-        "label": "Connection Status",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 110,
-        "y": 340,
-        "wires": []
-    },
-    {
-        "id": "e73c46d7f5148b99",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "d18f87814c2bf47f",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "TemperatureText",
-        "label": "Temperature",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 110,
-        "y": 460,
-        "wires": []
-    },
-    {
-        "id": "62c20e6fc9441659",
-        "type": "ui-gauge",
-        "z": "f08923360ef8ae57",
-        "name": "Temperature",
-        "group": "d18f87814c2bf47f",
-        "order": 2,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 3,
-        "height": "5",
-        "gtype": "gauge-34",
-        "gstyle": "needle",
-        "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "C",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#002aff",
-                "text": "",
-                "textType": "value"
-            },
-            {
-                "from": "20",
-                "color": "#46c502",
-                "text": "",
-                "textType": "value"
-            },
-            {
-                "from": "40",
-                "color": "#b30909",
-                "text": "",
-                "textType": "value"
-            }
-        ],
-        "min": 0,
-        "max": "100",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 690,
-        "y": 460,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "1a37a047e2895afd",
-        "type": "ui-gauge",
-        "z": "f08923360ef8ae57",
-        "name": "Humidity",
-        "group": "859ee854ac3c6af8",
-        "order": 2,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 3,
-        "height": "5",
-        "gtype": "gauge-34",
-        "gstyle": "needle",
-        "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "%",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#002aff",
-                "text": "",
-                "textType": "value"
-            },
-            {
-                "from": "30",
-                "color": "#46c502",
-                "text": "",
-                "textType": "value"
-            },
-            {
-                "from": "50",
-                "color": "#b30909",
-                "text": "",
-                "textType": "value"
-            }
-        ],
-        "min": 0,
-        "max": "100",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 680,
-        "y": 520,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "a0610b5da31749ce",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "859ee854ac3c6af8",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "HumidityText",
-        "label": "Humidity",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 90,
-        "y": 520,
-        "wires": []
     },
     {
         "id": "a9839ea5318f41d4",
@@ -313,14 +88,15 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 820,
-        "y": 60,
+        "x": 1060,
+        "y": 40,
         "wires": []
     },
     {
         "id": "376ead6336f4f8cb",
         "type": "mqtt in",
         "z": "f08923360ef8ae57",
+        "d": true,
         "name": "",
         "topic": "warehouse/scanner/QRData",
         "qos": "2",
@@ -331,120 +107,12 @@
         "rh": 0,
         "inputs": 0,
         "x": 400,
-        "y": 280,
+        "y": 380,
         "wires": [
             [
                 "1f6de46ffb02ec3f",
                 "7659a51bcc8161f6"
             ]
-        ]
-    },
-    {
-        "id": "1f6de46ffb02ec3f",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "544d95cacbed3f11",
-        "order": 4,
-        "width": 0,
-        "height": 0,
-        "name": "QR Data",
-        "label": "",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "20",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 660,
-        "y": 280,
-        "wires": []
-    },
-    {
-        "id": "49d631d7a85ebe9b",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "e35240c41962867e",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "ScannedItems",
-        "label": "Scanned Items",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 100,
-        "y": 220,
-        "wires": []
-    },
-    {
-        "id": "7659a51bcc8161f6",
-        "type": "ui-table",
-        "z": "f08923360ef8ae57",
-        "group": "e35240c41962867e",
-        "name": "Scanned Items",
-        "label": "",
-        "order": 2,
-        "width": "0",
-        "height": "0",
-        "maxrows": "10",
-        "passthru": false,
-        "autocols": true,
-        "showSearch": true,
-        "deselect": true,
-        "selectionType": "none",
-        "columns": [
-            {
-                "title": "ID",
-                "key": "id",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Item Name",
-                "key": "name",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Price",
-                "key": "price",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Quantity",
-                "key": "qty",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            }
-        ],
-        "mobileBreakpoint": "sm",
-        "mobileBreakpointType": "defaults",
-        "action": "append",
-        "className": "",
-        "x": 680,
-        "y": 220,
-        "wires": [
-            []
         ]
     },
     {
@@ -464,7 +132,7 @@
         "topic": "",
         "payload": "[{\"id\":\"1\",\"name\":\"item1\",\"price\":\"30000\",\"qty\":\"2\"},{\"id\":\"5\",\"name\":\"item5\",\"price\":\"1000\",\"qty\":\"10\"}]",
         "payloadType": "json",
-        "x": 360,
+        "x": 760,
         "y": 60,
         "wires": [
             [
@@ -490,14 +158,124 @@
         "topic": "",
         "payload": "[]",
         "payloadType": "json",
-        "x": 370,
+        "x": 770,
         "y": 100,
         "wires": [
             [
-                "7659a51bcc8161f6",
-                "a9839ea5318f41d4"
+                "a9839ea5318f41d4",
+                "7659a51bcc8161f6"
             ]
         ]
+    },
+    {
+        "id": "4f3056b071bd60b1",
+        "type": "http request",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://kulinarasa-backend.vercel.app/recipe/byuser/f57d2748-b78a-437b-b5d4-d6caa368a209",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 570,
+        "y": 220,
+        "wires": [
+            [
+                "02502e54076c6e14"
+            ]
+        ]
+    },
+    {
+        "id": "0c3bc1f0ffe3d023",
+        "type": "debug",
+        "z": "f08923360ef8ae57",
+        "name": "Sensor Debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "eea8d95671ae9022",
+        "type": "inject",
+        "z": "f08923360ef8ae57",
+        "name": "Delete Tabular Data",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[]",
+        "payloadType": "json",
+        "x": 750,
+        "y": 720,
+        "wires": [
+            [
+                "ab8099047241abb5",
+                "44db50ddb8cc4e70"
+            ]
+        ]
+    },
+    {
+        "id": "64172a3f9918344d",
+        "type": "inject",
+        "z": "f08923360ef8ae57",
+        "name": "Add Tabular Data",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"id\":\"1\",\"name\":\"item1\",\"price\":\"30000\",\"qty\":\"2\"},{\"id\":\"2\",\"name\":\"item2\",\"price\":\"12500\",\"qty\":\"10\"},{\"id\":\"3\",\"name\":\"item3\",\"price\":\"87000\",\"qty\":\"3\"},{\"id\":\"4\",\"name\":\"item4\",\"price\":\"500\",\"qty\":\"500\"},{\"id\":\"5\",\"name\":\"item5\",\"price\":\"1000\",\"qty\":\"150\"}]",
+        "payloadType": "json",
+        "x": 740,
+        "y": 680,
+        "wires": [
+            [
+                "ab8099047241abb5",
+                "44db50ddb8cc4e70"
+            ]
+        ]
+    },
+    {
+        "id": "ab8099047241abb5",
+        "type": "debug",
+        "z": "f08923360ef8ae57",
+        "name": "Inventory Debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1080,
+        "y": 680,
+        "wires": []
     },
     {
         "id": "40c258febfda76ba",
@@ -506,7 +284,7 @@
         "group": "544d95cacbed3f11",
         "name": "Proceed Payment",
         "label": "Pay Items",
-        "order": 6,
+        "order": 8,
         "width": 0,
         "height": 0,
         "emulateClick": false,
@@ -531,34 +309,12 @@
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
         "x": 370,
-        "y": 160,
+        "y": 220,
         "wires": [
-            []
+            [
+                "4f3056b071bd60b1"
+            ]
         ]
-    },
-    {
-        "id": "5c9a9a11fa6ceddf",
-        "type": "ui-text",
-        "z": "f08923360ef8ae57",
-        "group": "544d95cacbed3f11",
-        "order": 5,
-        "width": 0,
-        "height": 0,
-        "name": "PaymentText",
-        "label": "Payment Actions",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 90,
-        "y": 160,
-        "wires": []
     },
     {
         "id": "d9512549a49df81d",
@@ -592,52 +348,242 @@
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
         "x": 360,
-        "y": 220,
+        "y": 280,
         "wires": [
             [
-                "7659a51bcc8161f6"
+                "ee37ebb6b0684097"
             ]
         ]
     },
     {
-        "id": "4f3056b071bd60b1",
-        "type": "http request",
+        "id": "54ad15edb7553252",
+        "type": "ui-button",
         "z": "f08923360ef8ae57",
-        "name": "",
-        "method": "GET",
-        "ret": "txt",
-        "paytoqs": "body",
-        "url": "",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": false,
-        "headers": [],
-        "x": 670,
+        "group": "5041ba064b6fee71",
+        "name": "Update Items",
+        "label": "Update Items",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "[]",
+        "payloadType": "json",
+        "topic": "payload",
+        "topicType": "msg",
+        "buttonColor": "green",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 350,
+        "y": 840,
+        "wires": [
+            [
+                "c7e7349cee6975ef"
+            ]
+        ]
+    },
+    {
+        "id": "ff4417ef8b5172e2",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "544d95cacbed3f11",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Connection",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "20",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "f4e598019223caa1",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "544d95cacbed3f11",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "CurrentQRData",
+        "label": "Current QR Data",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 100,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "0f87a65855e76557",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "544d95cacbed3f11",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "ConnectionStatus",
+        "label": "Connection Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 110,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "e73c46d7f5148b99",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "d18f87814c2bf47f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "TemperatureText",
+        "label": "Temperature",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 110,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "a0610b5da31749ce",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "859ee854ac3c6af8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "HumidityText",
+        "label": "Humidity",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 90,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "1f6de46ffb02ec3f",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "544d95cacbed3f11",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "QR Data",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "20",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "49d631d7a85ebe9b",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "e35240c41962867e",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "ScannedItems",
+        "label": "Scanned Items",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 100,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "5c9a9a11fa6ceddf",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "544d95cacbed3f11",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "PaymentText",
+        "label": "Payment Actions",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 90,
         "y": 160,
-        "wires": [
-            [
-                "a9839ea5318f41d4"
-            ]
-        ]
-    },
-    {
-        "id": "0c3bc1f0ffe3d023",
-        "type": "debug",
-        "z": "f08923360ef8ae57",
-        "name": "Sensor Debug",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 820,
-        "y": 400,
         "wires": []
     },
     {
@@ -661,29 +607,8 @@
         "value": "payload",
         "valueType": "msg",
         "x": 110,
-        "y": 720,
+        "y": 780,
         "wires": []
-    },
-    {
-        "id": "7603c5388e18540e",
-        "type": "mqtt in",
-        "z": "f08923360ef8ae57",
-        "name": "",
-        "topic": "warehouse/scanner/status",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "a2dbfbb43a46472f",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 390,
-        "y": 720,
-        "wires": [
-            [
-                "537eff3bc29fee28"
-            ]
-        ]
     },
     {
         "id": "537eff3bc29fee28",
@@ -705,8 +630,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 670,
-        "y": 720,
+        "x": 1070,
+        "y": 740,
         "wires": []
     },
     {
@@ -730,30 +655,8 @@
         "value": "payload",
         "valueType": "msg",
         "x": 130,
-        "y": 660,
+        "y": 840,
         "wires": []
-    },
-    {
-        "id": "d5a15ea992ddeb2a",
-        "type": "mqtt in",
-        "z": "f08923360ef8ae57",
-        "name": "",
-        "topic": "warehouse/scanner/QRData",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "a2dbfbb43a46472f",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 400,
-        "y": 660,
-        "wires": [
-            [
-                "eb0b9bcaba7453d8",
-                "44db50ddb8cc4e70"
-            ]
-        ]
     },
     {
         "id": "eb0b9bcaba7453d8",
@@ -775,8 +678,32 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 690,
-        "y": 660,
+        "x": 1090,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "1161c3b8ac0df607",
+        "type": "ui-text",
+        "z": "f08923360ef8ae57",
+        "group": "5041ba064b6fee71",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "ControlText",
+        "label": "Controls",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": "30",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 90,
+        "y": 900,
         "wires": []
     },
     {
@@ -833,44 +760,152 @@
         "mobileBreakpointType": "defaults",
         "action": "append",
         "className": "",
-        "x": 680,
-        "y": 600,
+        "x": 1080,
+        "y": 860,
         "wires": [
             []
         ]
     },
     {
-        "id": "1161c3b8ac0df607",
-        "type": "ui-text",
+        "id": "62c20e6fc9441659",
+        "type": "ui-gauge",
         "z": "f08923360ef8ae57",
-        "group": "5041ba064b6fee71",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "name": "ControlText",
-        "label": "Controls",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": "30",
-        "color": "#000000",
-        "wrapText": false,
-        "className": "",
+        "name": "Temperature",
+        "group": "d18f87814c2bf47f",
+        "order": 2,
         "value": "payload",
         "valueType": "msg",
-        "x": 90,
-        "y": 780,
-        "wires": []
+        "width": 3,
+        "height": "5",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#002aff",
+                "text": "",
+                "textType": "value"
+            },
+            {
+                "from": "20",
+                "color": "#46c502",
+                "text": "",
+                "textType": "value"
+            },
+            {
+                "from": "40",
+                "color": "#b30909",
+                "text": "",
+                "textType": "value"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 690,
+        "y": 560,
+        "wires": [
+            []
+        ]
     },
     {
-        "id": "54ad15edb7553252",
+        "id": "1a37a047e2895afd",
+        "type": "ui-gauge",
+        "z": "f08923360ef8ae57",
+        "name": "Humidity",
+        "group": "859ee854ac3c6af8",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": "5",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#002aff",
+                "text": "",
+                "textType": "value"
+            },
+            {
+                "from": "30",
+                "color": "#46c502",
+                "text": "",
+                "textType": "value"
+            },
+            {
+                "from": "50",
+                "color": "#b30909",
+                "text": "",
+                "textType": "value"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 680,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "08abcb204564a440",
+        "type": "http request",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://kulinarasa-backend.vercel.app/recipe/byuser/f57d2748-b78a-437b-b5d4-d6caa368a209",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 570,
+        "y": 160,
+        "wires": [
+            [
+                "e3e2490bc7a1ab51"
+            ]
+        ]
+    },
+    {
+        "id": "ddabf96d75fa7c03",
         "type": "ui-button",
         "z": "f08923360ef8ae57",
-        "group": "5041ba064b6fee71",
-        "name": "Update Items",
-        "label": "Update Items",
-        "order": 4,
+        "group": "544d95cacbed3f11",
+        "name": "Get Scanned Items",
+        "label": "Get Scanned Items",
+        "order": 6,
         "width": 0,
         "height": 0,
         "emulateClick": false,
@@ -880,11 +915,11 @@
         "className": "",
         "icon": "",
         "iconPosition": "left",
-        "payload": "[]",
-        "payloadType": "json",
-        "topic": "payload",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
         "topicType": "msg",
-        "buttonColor": "green",
+        "buttonColor": "blue",
         "textColor": "",
         "iconColor": "",
         "enableClick": true,
@@ -894,69 +929,79 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 350,
-        "y": 780,
+        "x": 370,
+        "y": 160,
+        "wires": [
+            [
+                "08abcb204564a440"
+            ]
+        ]
+    },
+    {
+        "id": "7659a51bcc8161f6",
+        "type": "ui-table",
+        "z": "f08923360ef8ae57",
+        "group": "e35240c41962867e",
+        "name": "Scanned Items",
+        "label": "",
+        "order": 2,
+        "width": "0",
+        "height": "0",
+        "maxrows": "10",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "ID",
+                "key": "id",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Item Name",
+                "key": "name",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Price",
+                "key": "price",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Quantity",
+                "key": "qty",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "append",
+        "className": "",
+        "x": 1060,
+        "y": 260,
         "wires": [
             []
         ]
     },
     {
-        "id": "eea8d95671ae9022",
-        "type": "inject",
-        "z": "f08923360ef8ae57",
-        "name": "Delete Tabular Data",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "[]",
-        "payloadType": "json",
-        "x": 370,
-        "y": 900,
-        "wires": [
-            [
-                "ab8099047241abb5",
-                "44db50ddb8cc4e70"
-            ]
-        ]
-    },
-    {
-        "id": "64172a3f9918344d",
-        "type": "inject",
-        "z": "f08923360ef8ae57",
-        "name": "Add Tabular Data",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "[{\"id\":\"1\",\"name\":\"item1\",\"price\":\"30000\",\"qty\":\"2\"},{\"id\":\"2\",\"name\":\"item2\",\"price\":\"12500\",\"qty\":\"10\"},{\"id\":\"3\",\"name\":\"item3\",\"price\":\"87000\",\"qty\":\"3\"},{\"id\":\"4\",\"name\":\"item4\",\"price\":\"500\",\"qty\":\"500\"},{\"id\":\"5\",\"name\":\"item5\",\"price\":\"1000\",\"qty\":\"150\"}]",
-        "payloadType": "json",
-        "x": 360,
-        "y": 860,
-        "wires": [
-            [
-                "ab8099047241abb5",
-                "44db50ddb8cc4e70"
-            ]
-        ]
-    },
-    {
-        "id": "ab8099047241abb5",
+        "id": "2d1c1cfbb3fb06bc",
         "type": "debug",
         "z": "f08923360ef8ae57",
-        "name": "Payment Debug",
+        "name": "HTTP Debug",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -965,9 +1010,322 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 820,
-        "y": 860,
+        "x": 1050,
+        "y": 180,
         "wires": []
+    },
+    {
+        "id": "e3e2490bc7a1ab51",
+        "type": "change",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "payload.success",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.message",
+                "pt": "msg"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.payload",
+                "tot": "msg",
+                "dc": true
+            },
+            {
+                "t": "delete",
+                "p": "payload.payload",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 160,
+        "wires": [
+            [
+                "2d1c1cfbb3fb06bc",
+                "7659a51bcc8161f6"
+            ]
+        ]
+    },
+    {
+        "id": "02502e54076c6e14",
+        "type": "change",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.message",
+                "tot": "msg",
+                "dc": true
+            },
+            {
+                "t": "delete",
+                "p": "payload.success",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.message",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.payload",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 220,
+        "wires": [
+            [
+                "ff4417ef8b5172e2",
+                "2d1c1cfbb3fb06bc",
+                "1322b7ddcf30fb8a"
+            ]
+        ]
+    },
+    {
+        "id": "1322b7ddcf30fb8a",
+        "type": "change",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "[]",
+                "tot": "json"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1060,
+        "y": 320,
+        "wires": [
+            [
+                "7659a51bcc8161f6"
+            ]
+        ]
+    },
+    {
+        "id": "c7e7349cee6975ef",
+        "type": "http request",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://kulinarasa-backend.vercel.app/recipe/byuser/f57d2748-b78a-437b-b5d4-d6caa368a209",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": true,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 840,
+        "wires": [
+            [
+                "100822769f737718",
+                "35c2a61234a9cca6"
+            ]
+        ]
+    },
+    {
+        "id": "35c2a61234a9cca6",
+        "type": "change",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "payload.success",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.message",
+                "pt": "msg"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.payload",
+                "tot": "msg",
+                "dc": true
+            },
+            {
+                "t": "delete",
+                "p": "payload.payload",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 740,
+        "y": 860,
+        "wires": [
+            [
+                "44db50ddb8cc4e70",
+                "37e033b850702366"
+            ]
+        ]
+    },
+    {
+        "id": "37e033b850702366",
+        "type": "debug",
+        "z": "f08923360ef8ae57",
+        "name": "HTTP Debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "100822769f737718",
+        "type": "change",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.message",
+                "tot": "msg",
+                "dc": true
+            },
+            {
+                "t": "delete",
+                "p": "payload.success",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.message",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.payload",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 740,
+        "y": 800,
+        "wires": [
+            [
+                "537eff3bc29fee28"
+            ]
+        ]
+    },
+    {
+        "id": "ee37ebb6b0684097",
+        "type": "http request",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://kulinarasa-backend.vercel.app/recipe/byuser/f57d2748-b78a-437b-b5d4-d6caa368a209",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 570,
+        "y": 280,
+        "wires": [
+            [
+                "f3b2708f4550dea3"
+            ]
+        ]
+    },
+    {
+        "id": "f3b2708f4550dea3",
+        "type": "change",
+        "z": "f08923360ef8ae57",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.message",
+                "tot": "msg",
+                "dc": true
+            },
+            {
+                "t": "delete",
+                "p": "payload.success",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.message",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload.payload",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 280,
+        "wires": [
+            [
+                "ff4417ef8b5172e2",
+                "1322b7ddcf30fb8a"
+            ]
+        ]
     },
     {
         "id": "a2dbfbb43a46472f",
@@ -1015,6 +1373,20 @@
         "groupType": "default"
     },
     {
+        "id": "5041ba064b6fee71",
+        "type": "ui-group",
+        "name": "Database Controls",
+        "page": "4c4fc8de29ad1a03",
+        "width": "3",
+        "height": "3",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
         "id": "d18f87814c2bf47f",
         "type": "ui-group",
         "name": "TemperatureGauge",
@@ -1050,20 +1422,6 @@
         "width": "8",
         "height": "5",
         "order": 2,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "5041ba064b6fee71",
-        "type": "ui-group",
-        "name": "Database Controls",
-        "page": "4c4fc8de29ad1a03",
-        "width": "3",
-        "height": "3",
-        "order": 1,
         "showTitle": false,
         "className": "",
         "visible": "true",
@@ -1121,6 +1479,42 @@
         "disabled": false
     },
     {
+        "id": "4c4fc8de29ad1a03",
+        "type": "ui-page",
+        "name": "Inventory",
+        "ui": "80eecf714f631485",
+        "path": "/page3",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "afb13ae167b6a122",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
         "id": "25420cdae28839b5",
         "type": "ui-page",
         "name": "Sensors",
@@ -1157,42 +1551,6 @@
         "disabled": "false"
     },
     {
-        "id": "4c4fc8de29ad1a03",
-        "type": "ui-page",
-        "name": "Item Search",
-        "ui": "80eecf714f631485",
-        "path": "/page3",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "afb13ae167b6a122",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "order": 3,
-        "className": "",
-        "visible": true,
-        "disabled": false
-    },
-    {
         "id": "80eecf714f631485",
         "type": "ui-base",
         "name": "My Dashboard",
@@ -1218,7 +1576,7 @@
         "name": "Default Theme",
         "colors": {
             "surface": "#ffffff",
-            "primary": "#0094CE",
+            "primary": "#0094ce",
             "bgPage": "#eeeeee",
             "groupBg": "#ffffff",
             "groupOutline": "#cccccc"
@@ -1232,7 +1590,7 @@
         }
     },
     {
-        "id": "b6f90eb728dc501f",
+        "id": "9ca502ec8be75fba",
         "type": "global-config",
         "env": [],
         "modules": {
