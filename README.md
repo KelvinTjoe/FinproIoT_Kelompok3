@@ -54,6 +54,7 @@ Data yang dikirimkan oleh ESP32-CAM diverifikasi keterbacaannya pada dashboard N
 Pengujian tahap akhir memvalidasi logika pengurangan stok saat transaksi pembayaran dilakukan. Kami membandingkan kondisi data pada tabel items di basis data PostgreSQL sebelum dan sesudah button ‘Pay Items’ ditekan. Pada Fig 9 dapat dilihat bahwa terjadi pengurangan stok setelah button ‘Pay Items’ ditekan. Selain itu, pada dashboard di Fig 8 dapat dilihat bahwa terdapat pesan "Carts deleted successfully" dan tabel kembali kosong, menandakan bahwa sistem backend berhasil menjalankan fungsi payAllCartItems yang membersihkan keranjang belanja setelah stok berhasil diperbarui.
 
 <img width="750" height="183" alt="image" src="https://github.com/user-attachments/assets/f0674fe4-f39e-4a5b-ba2e-6ba7e813998f" />
+
 ![WhatsApp Image 2025-12-08 at 23 25 27](https://github.com/user-attachments/assets/2195635f-6fde-4c24-ad1a-8d1bda6be36e)
 
 
