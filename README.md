@@ -57,6 +57,7 @@ Pengujian tahap akhir memvalidasi logika pengurangan stok saat transaksi pembaya
 
 ![WhatsApp Image 2025-12-08 at 23 25 27](https://github.com/user-attachments/assets/2195635f-6fde-4c24-ad1a-8d1bda6be36e)
 
+erdasarkan hasil pengujian di atas, sistem secara umum telah berfungsi sesuai dengan kriteria penerimaan (acceptance criteria). Modul ESP32-CAM mampu memindai kode dengan responsif, dan integrasi ke Node-RED berjalan secara real-time. Logika backend juga berjalan dengan baik dalam menangani operasi aritmatika stok sehingga mencegah terjadinya inkonsistensi data. Namun, terdapat catatan evaluasi minor pada proses pemindaian. Kualitas pencahayaan sangat mempengaruhi kecepatan fokus kamera ESP32-CAM, yang terkadang menyebabkan kegagalan decoding pada percobaan pertama. Selain itu, ketergantungan pada koneksi Wi-Fi berarti sistem memerlukan jaringan yang stabil untuk menjamin pengiriman HTTP Request berhasil.
 
 ## Conclusion and future work
 
