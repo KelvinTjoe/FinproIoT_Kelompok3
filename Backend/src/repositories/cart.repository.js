@@ -26,6 +26,29 @@ exports.addItemToCart = async (id) => {
     }
 }
 
+exports.payAllCartItems = async () => {
+    try{
+        var enoughItems = true;
+        const beg = await db.query("UPDATE items SET stock = items.stock - cart.qty FROM cart WHERE items.id = cart.id");
+        const res = await db.query("DELETE FROM cart RETURNING *");
+        if(!res){
+            return null;
+        }
+        res.rows.forEach((i) =>{
+            if(i.qty > i.stock) {
+                enoughItems = false;
+            }
+        })
+        if(!enoughItems) {
+            return {notEnough: true};
+        } else {
+            return res.rows;
+        }
+    } catch(error){
+        return baseResponse(false, 500, "Error getting item by ID from database ::repository", null);
+    }
+}
+
 exports.emptyCart = async () => {
     try{
         const res = await db.query("DELETE FROM cart RETURNING *");

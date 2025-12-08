@@ -40,27 +40,13 @@ EXECUTE PROCEDURE update_timestamp_func();
 -- !! DUMMY DATA INSERT !! --
 
 INSERT INTO items VALUES
-    ('item001', 'Item #1', 'Dummy Item 1', 100000.00, 'Shelf 10', 5, 10),
-    ('item002', 'Second Item', 'Second Dummy', 4999.99, 'Shelf 10', 1, 100);
+    ('itm-0001', 'Item #1', 'Dummy Item 1', 100000.00, 'Shelf 10', 5, 10),
+    ('itm-0002', 'Second Item', 'Second Dummy', 4999.99, 'Shelf 10', 1, 100);
 
 INSERT INTO cart VALUES
-	('itm-0000');
+	('itm-0001');
 
-
--- !!====================!! --
--- !! REPOSITORY QUERIES !! --
--- cart.repository.addItemToCart
-INSERT INTO cart VALUES
-	('item001')
-ON CONFLICT(id)
-DO UPDATE SET
-    qty = cart.qty + 1
-RETURNING *;
-
-SELECT items.id AS id, items.name AS name, items.price AS price, cart.qty AS qty
-FROM cart 
-    JOIN items ON cart.id = items.id
-WHERE cart.id = 'item001';
-
--- cart.repository.deleteCart
-DELETE FROM cart RETURNING *;
+UPDATE items
+SET stock = items.stock - cart.qty
+FROM cart
+WHERE items.id = cart.id;
