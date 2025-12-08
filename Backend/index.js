@@ -14,9 +14,7 @@ app.use(express.json());
 // app.use(cors(corsOptions));
 
 app.use('/items', require('./src/routes/item.route'));
-// app.use('/recipe', require('./src/routes/recipe.route'));
-// app.use('/review', require('./src/routes/review.route'));
-
+app.use('/cart', require('./src/routes/cart.route'));
 
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
