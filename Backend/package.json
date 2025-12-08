@@ -6,6 +6,9 @@
     "test": "",
     "start": "nodemon index.js"
   },
+  "engines": {
+    "node": "22.14"
+  },
   "author": "",
   "license": "ISC",
   "description": "",
